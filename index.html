@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NICE OPERA CHILDREN'S CHOIR — Building Confidence Through Music</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif), Caveat (Expressive Cursive Eyebrows), Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Brand Palette & Typography Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            script: ['"Caveat"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#06283D',
+              dark: '#052033',
+              mid: '#0B3954',
+            },
+            skybrand: {
+              DEFAULT: '#1FA2E0',
+              bright: '#27AAE1',
+              light: '#E8F6FD',
+            },
+            offwhite: '#F8FAFC',
+          },
+          boxShadow: {
+            'soft-card': '0 14px 36px rgba(6, 40, 61, 0.08)',
+            'sky-glow': '0 10px 25px rgba(31, 162, 224, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Organic Arched Portrait Frames */
+    .arch-up {
+      border-radius: 230px 230px 16px 16px;
+    }
+    .arch-down {
+      border-radius: 16px 16px 230px 230px;
+    }
+    .arch-card-top {
+      border-radius: 185px 185px 0 0;
+    }
+
+    /* Subtle Sheet-Music & Treble-Clef SVG Watermark Patterns */
+    .sheet-music-light {
+      background-color: #F8FAFC;
+      background-image: url("data:image/svg+xml,%3Csvg width='360' height='220' viewBox='0 0 360 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2306283D' stroke-opacity='0.045' stroke-width='1.2'%3E%3Cpath d='M0 40 Q 90 25, 180 40 T 360 40'/%3E%3Cpath d='M0 48 Q 90 33, 180 48 T 360 48'/%3E%3Cpath d='M0 56 Q 90 41, 180 56 T 360 56'/%3E%3Cpath d='M0 64 Q 90 49, 180 64 T 360 64'/%3E%3Cpath d='M0 155 Q 90 170, 180 155 T 360 155'/%3E%3Cpath d='M0 163 Q 90 178, 180 163 T 360 163'/%3E%3Cpath d='M0 171 Q 90 186, 180 171 T 360 171'/%3E%3Cpath d='M0 179 Q 90 194, 180 179 T 360 179'/%3E%3Ccircle cx='78' cy='52' r='4.5' fill='%2306283D' fill-opacity='0.045'/%3E%3Cpath d='M82.5 52 V 28 L 96 24 V 48'/%3E%3Ccircle cx='91.5' cy='48' r='4.5' fill='%2306283D' fill-opacity='0.045'/%3E%3Ccircle cx='252' cy='167' r='5' fill='%2306283D' fill-opacity='0.045'/%3E%3Cpath d='M257 167 V 138'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .sheet-music-dark {
+      background-image: url("data:image/svg+xml,%3Csvg width='360' height='220' viewBox='0 0 360 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.045' stroke-width='1.2'%3E%3Cpath d='M0 44 Q 90 28, 180 44 T 360 44'/%3E%3Cpath d='M0 52 Q 90 36, 180 52 T 360 52'/%3E%3Cpath d='M0 60 Q 90 44, 180 60 T 360 60'/%3E%3Cpath d='M0 68 Q 90 52, 180 68 T 360 68'/%3E%3Ccircle cx='120' cy='56' r='4.5' fill='%23FFFFFF' fill-opacity='0.045'/%3E%3Cpath d='M124.5 56 V 30 L 140 26 V 52'/%3E%3Ccircle cx='135.5' cy='52' r='4.5' fill='%23FFFFFF' fill-opacity='0.045'/%3E%3Ccircle cx='290' cy='150' r='5' fill='%23FFFFFF' fill-opacity='0.045'/%3E%3Cpath d='M295 150 V 122'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-34px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(34px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-visible {
+      opacity: 1 !important;
+      transform: translate(0, 0) !important;
+    }
+
+    /* Gentle Floating Musical Note Animation */
+    @keyframes noteFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(5deg); }
+    }
+    .animate-note {
+      animation: noteFloat 4.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-skybrand selection:text-white">
+
+  <!-- ==================== 1. TOP UTILITY INFO BAR (#06283D, FULL WIDTH) ==================== -->
+  <div class="w-full bg-navy text-white text-xs border-b border-white/10">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+      
+      <!-- Left Contact Details -->
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-6 gap-y-1 text-gray-200">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-skybrand shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+          </svg>
+          123 Opera House Way, Nice, France
+        </span>
+        <a href="mailto:info@niceoperachoir.com" class="inline-flex items-center gap-1.5 hover:text-skybrand transition-colors">
+          <svg class="w-3.5 h-3.5 text-skybrand shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+          </svg>
+          info@niceoperachoir.com
+        </a>
+        <a href="tel:+33493856700" class="inline-flex items-center gap-1.5 hover:text-skybrand transition-colors">
+          <svg class="w-3.5 h-3.5 text-skybrand shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+          </svg>
+          +33 4 93 85 67 00
+        </a>
+      </div>
+
+      <!-- Right Circular Social Icons -->
+      <div class="flex items-center gap-2">
+        <a href="#contact" aria-label="Facebook" class="w-6 h-6 rounded-full bg-white/15 hover:bg-skybrand text-white flex items-center justify-center transition-colors text-[11px] font-bold">f</a>
+        <a href="#contact" aria-label="Twitter" class="w-6 h-6 rounded-full bg-white/15 hover:bg-skybrand text-white flex items-center justify-center transition-colors text-[11px] font-bold">𝕏</a>
+        <a href="#contact" aria-label="Instagram" class="w-6 h-6 rounded-full bg-white/15 hover:bg-skybrand text-white flex items-center justify-center transition-colors text-[11px] font-bold">in</a>
+        <a href="#contact" aria-label="YouTube" class="w-6 h-6 rounded-full bg-white/15 hover:bg-skybrand text-white flex items-center justify-center transition-colors text-[10px] font-bold">▶</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN STICKY NAVIGATION BAR (WHITE #FFFFFF, FULL WIDTH) ==================== -->
+  <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-xs">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Left: Custom Blue Treble-Clef + Musical Staff SVG Emblem -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 rounded-full bg-skybrand-light border border-skybrand/25 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-skybrand" viewBox="0 0 32 32" fill="none">
+            <path d="M17.5 4.5C15.5 4.5 14 6.5 14 9C14 13.5 20.5 16 20.5 21.5C20.5 24.5 18 27 15 27C12.5 27 11 25.3 11 23.5C11 21.8 12.2 20.6 13.7 20.6C15.1 20.6 16.2 21.7 16.2 23" stroke="#1FA2E0" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17.2 4.5V27.5C17.2 29.2 15.8 30 14.3 30" stroke="#06283D" stroke-width="2" stroke-linecap="round"/>
+            <path d="M5 12H27M5 16H27M5 20H27" stroke="#1FA2E0" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-wide text-navy uppercase">NICE OPERA</span>
+          <span class="text-[10px] font-bold tracking-[0.24em] text-skybrand uppercase mt-0.5">CHILDREN'S CHOIR</span>
+        </div>
+      </a>
+
+      <!-- Center: Navigation Links -->
+      <nav class="hidden lg:flex items-center space-x-7 text-[13px] font-semibold text-slate-600">
+        <a href="#home" class="text-skybrand font-bold border-b-2 border-skybrand pb-1">Home</a>
+        <a href="#about" class="hover:text-skybrand transition-colors pb-1">About</a>
+        <a href="#performances" class="hover:text-skybrand transition-colors pb-1">Event</a>
+        <a href="#performances" class="hover:text-skybrand transition-colors pb-1">Performances</a>
+        <a href="#reviews" class="hover:text-skybrand transition-colors pb-1">Testimonials</a>
+        <a href="#directors" class="hover:text-skybrand transition-colors pb-1">Gallery</a>
+        <a href="#contact" class="hover:text-skybrand transition-colors pb-1">Contact</a>
+      </nav>
+
+      <!-- Right: Pill CTA Button + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button onclick="openAuditionModal()" class="bg-skybrand hover:bg-skybrand-bright text-white text-xs sm:text-sm font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-sky-glow transition-all hover:-translate-y-0.5 cursor-pointer">
+          Join the Choir
+        </button>
+
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg border border-slate-200 text-navy hover:border-skybrand">
+          <svg id="menu-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-6 py-5 space-y-3 shadow-lg">
+      <a href="#home" class="mobile-link block py-1.5 text-sm font-bold text-skybrand">Home</a>
+      <a href="#about" class="mobile-link block py-1.5 text-sm font-semibold text-navy hover:text-skybrand">About</a>
+      <a href="#performances" class="mobile-link block py-1.5 text-sm font-semibold text-navy hover:text-skybrand">Event</a>
+      <a href="#performances" class="mobile-link block py-1.5 text-sm font-semibold text-navy hover:text-skybrand">Performances</a>
+      <a href="#reviews" class="mobile-link block py-1.5 text-sm font-semibold text-navy hover:text-skybrand">Testimonials</a>
+      <a href="#directors" class="mobile-link block py-1.5 text-sm font-semibold text-navy hover:text-skybrand">Gallery</a>
+      <a href="#contact" class="mobile-link block py-1.5 text-sm font-semibold text-navy hover:text-skybrand">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== 3. FULL-BLEED HERO BANNER WITH BOTTOM CONVEX CURVE ==================== -->
+  <section id="home" class="relative w-full min-h-[540px] sm:min-h-[620px] lg:min-h-[680px] flex items-center justify-center overflow-hidden bg-navy">
+    <!-- Background Stage-Lit Youth Singers Photo -->
+    <img
+      src="https://images.pexels.com/photos/7097470/pexels-photo-7097470.jpeg?auto=compress&cs=tinysrgb&w=1800"
+      onerror="this.onerror=null; this.src='https://images.pexels.com/photos/8198061/pexels-photo-8198061.jpeg?auto=compress&cs=tinysrgb&w=1800';"
+      alt="Young singers performing together around a vintage condenser microphone"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+    />
+    <!-- Misty Stage Spotlight & Deep Navy Vignette Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#06283D]/70 via-[#0F172A]/60 to-[#06283D]/85"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.12)_0%,rgba(6,40,61,0.75)_80%)]"></div>
+
+    <!-- Floating Subtle Musical Note Accents -->
+    <div class="hidden md:block absolute top-20 left-[14%] text-white/30 animate-note">
+      <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+    </div>
+    <div class="hidden md:block absolute bottom-28 right-[15%] text-skybrand/45 animate-note" style="animation-delay: 1.5s;">
+      <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+    </div>
+
+    <!-- Centered Giant Editorial Hero Typography -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 text-center pb-14 reveal-up">
+      <p class="text-sm sm:text-xl md:text-2xl font-semibold tracking-[0.42em] text-white/95 uppercase mb-2 drop-shadow">
+        NICE OPERA
+      </p>
+      <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[106px] font-extrabold text-white uppercase tracking-wide leading-[0.95] drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)]">
+        CHILDREN'S
+      </h1>
+      <div class="max-w-4xl mx-auto flex justify-center md:justify-end pr-0 md:pr-12 mt-1">
+        <span class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-white/95 uppercase tracking-[0.14em] drop-shadow">
+          CHOIR
+        </span>
+      </div>
+    </div>
+
+    <!-- Bottom Convex White Wave Cutout -->
+    <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none z-20">
+      <svg class="relative block w-full h-12 sm:h-16 md:h-20" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,0 Q720,100 1440,0 L1440,100 L0,100 Z" fill="#FFFFFF"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SECTION 1: A WORD FROM THE OPERA DIRECTOR ==================== -->
+  <section id="directors" class="w-full bg-white py-14 sm:py-20 lg:py-24">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        
+        <!-- Left: Tall Arched-Top Portrait Frame (5 cols) -->
+        <div class="lg:col-span-5 flex justify-center reveal-left">
+          <div class="relative w-full max-w-[430px] h-[440px] sm:h-[510px] arch-up overflow-hidden shadow-soft-card border-4 border-skybrand-light group">
+            <img
+              src="https://images.pexels.com/photos/7095506/pexels-photo-7095506.jpeg?auto=compress&cs=tinysrgb&w=900"
+              onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3771089/pexels-photo-3771089.jpeg?auto=compress&cs=tinysrgb&w=900';"
+              alt="Opera Director singing with studio headphones and microphone"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent"></div>
+          </div>
+        </div>
+
+        <!-- Right: Editorial Narrative (7 cols) -->
+        <div class="lg:col-span-7 reveal-right">
+          <span class="font-script text-2xl sm:text-3xl font-bold text-slate-600 block mb-1">
+            Opera Director
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-navy leading-tight mb-6">
+            A Word From The <span class="text-skybrand">Opera Director</span>
+          </h2>
+
+          <div class="space-y-4 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+            <p>
+              Welcome to the <strong>Nice Opera Children's Choir</strong>, where young voices discover the timeless beauty of classical opera, symphonic repertoire, and contemporary choral storytelling. Every child carries an extraordinary musical spark waiting to be nurtured with patience, artistry, and joy.
+            </p>
+            <p>
+              Our artistic vision unites rigorous European vocal pedagogy with an uplifting, supportive rehearsal environment. From their very first breath-support exercises to stepping onto the grand stage of the Nice Opera House alongside full orchestras, our choristers learn poise, musical literacy, and expressive artistry.
+            </p>
+            <p>
+              Whether a student dreams of an international operatic career or simply wishes to experience the lifelong magic of singing in harmony with peers, we are honored to guide their musical journey every note of the way.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SECTION 2: A WORD FROM THE CHOIR DIRECTOR (REVERSED ARCH) ==================== -->
+  <section class="w-full bg-white pb-16 sm:pb-24 lg:pb-28">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        
+        <!-- Left: Editorial Narrative (7 cols) -->
+        <div class="lg:col-span-7 order-2 lg:order-1 reveal-left">
+          <span class="font-script text-2xl sm:text-3xl font-bold text-slate-600 block mb-1">
+            Choir Director
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-navy leading-tight mb-6">
+            A Word From The <span class="text-skybrand">Choir Director</span>
+          </h2>
+
+          <div class="space-y-4 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+            <p>
+              In our weekly rehearsals, magic happens the moment dozens of individual voices blend into a single, resonant chord. Choral singing teaches young musicians how to listen deeply, support one another, and achieve together what no single voice could accomplish alone.
+            </p>
+            <p>
+              We focus on healthy vocal technique tailored to growing voices—emphasizing pure vowel placement, dynamic phrasing, multilingual diction in French, Italian, German, and Latin, and expressive stage presence.
+            </p>
+            <p>
+              Seeing our choristers beam with pride after a standing ovation reminds us why music education is transformative. Every rehearsal builds discipline, empathy, and friendships that endure long after the final curtain falls.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Inverted U-Arch Portrait Frame (5 cols) -->
+        <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center reveal-right">
+          <div class="relative w-full max-w-[430px] h-[440px] sm:h-[510px] arch-down overflow-hidden shadow-soft-card border-4 border-skybrand-light group">
+            <img
+              src="https://images.pexels.com/photos/8198061/pexels-photo-8198061.jpeg?auto=compress&cs=tinysrgb&w=900"
+              onerror="this.onerror=null; this.src='https://images.pexels.com/photos/7097470/pexels-photo-7097470.jpeg?auto=compress&cs=tinysrgb&w=900';"
+              alt="Choir conductor directing youth choristers in formal concert attire"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-b from-navy/25 via-transparent to-transparent"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. FULL-WIDTH ABOUT US DARK NAVY BAND (#06283D) ==================== -->
+  <section id="about" class="w-full bg-navy sheet-music-dark text-white overflow-hidden">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        
+        <!-- Left Column: Youth Choir Group Portrait Blended Against Navy Backdrop (5 cols) -->
+        <div class="lg:col-span-5 pt-10 lg:pt-12 flex items-end justify-center reveal-left">
+          <div class="relative w-full max-w-[460px] rounded-t-3xl overflow-hidden shadow-2xl border-t border-x border-white/15">
+            <img
+              src="https://images.pexels.com/photos/8471835/pexels-photo-8471835.jpeg?auto=compress&cs=tinysrgb&w=950"
+              onerror="this.onerror=null; this.src='https://images.pexels.com/photos/7097470/pexels-photo-7097470.jpeg?auto=compress&cs=tinysrgb&w=950';"
+              alt="Youth choir singers standing together smiling"
+              class="w-full h-[380px] sm:h-[430px] object-cover object-top"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-transparent opacity-80"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Building Confidence Through Music + 2x2 Checklist (7 cols) -->
+        <div class="lg:col-span-7 py-12 lg:py-20 reveal-right">
+          <span class="font-script text-2xl sm:text-3xl font-bold text-skybrand block mb-1">
+            About Us
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-tight mb-5">
+            Building Confidence Through Music
+          </h2>
+          <p class="text-sm sm:text-[15px] text-gray-200 leading-relaxed mb-8 max-w-2xl">
+            At Nice Opera Children's Choir, we believe music is one of the most powerful catalysts for personal growth. Through structured vocal mentorship, collaborative ensemble rehearsals, and prestigious public performances, young singers develop self-assurance that shines both on and off the stage.
+          </p>
+
+          <!-- 2x2 Checklist Grid with Circular Sky-Blue Checkmark Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div class="flex items-center gap-3.5 bg-white/5 border border-white/10 rounded-xl px-4 py-3.5">
+              <span class="w-7 h-7 rounded-full bg-skybrand text-white flex items-center justify-center shrink-0 text-xs font-bold shadow-md">✓</span>
+              <span class="text-sm font-semibold text-white">Vocal &amp; Choral Excellence</span>
+            </div>
+
+            <div class="flex items-center gap-3.5 bg-white/5 border border-white/10 rounded-xl px-4 py-3.5">
+              <span class="w-7 h-7 rounded-full bg-skybrand text-white flex items-center justify-center shrink-0 text-xs font-bold shadow-md">✓</span>
+              <span class="text-sm font-semibold text-white">Confidence &amp; Poise</span>
+            </div>
+
+            <div class="flex items-center gap-3.5 bg-white/5 border border-white/10 rounded-xl px-4 py-3.5">
+              <span class="w-7 h-7 rounded-full bg-skybrand text-white flex items-center justify-center shrink-0 text-xs font-bold shadow-md">✓</span>
+              <span class="text-sm font-semibold text-white">Community &amp; Friendship</span>
+            </div>
+
+            <div class="flex items-center gap-3.5 bg-white/5 border border-white/10 rounded-xl px-4 py-3.5">
+              <span class="w-7 h-7 rounded-full bg-skybrand text-white flex items-center justify-center shrink-0 text-xs font-bold shadow-md">✓</span>
+              <span class="text-sm font-semibold text-white">Stage Performance</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. UPCOMING PERFORMANCES & EVENT SECTION ==================== -->
+  <section id="performances" class="w-full bg-white py-16 sm:py-24">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Centered Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+        <span class="font-script text-2xl sm:text-3xl font-bold text-skybrand block mb-1">
+          Performances &amp; Event
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-navy">
+          Upcoming Performances &amp; Event
+        </h2>
+      </div>
+
+      <!-- 3-Column Dome-Top Performance Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Card 1 -->
+        <div class="reveal-up group bg-white rounded-b-2xl arch-card-top border border-slate-200 shadow-soft-card hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+          <div class="h-64 sm:h-72 arch-card-top overflow-hidden relative">
+            <img
+              src="https://images.pexels.com/photos/7095506/pexels-photo-7095506.jpeg?auto=compress&cs=tinysrgb&w=800"
+              onerror="this.onerror=null; this.src='https://images.pexels.com/photos/7097470/pexels-photo-7097470.jpeg?auto=compress&cs=tinysrgb&w=800';"
+              alt="Opera Night with the Stars of Tomorrow"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-navy group-hover:text-skybrand transition-colors mb-3">
+                Opera Night with the Stars of Tomorrow
+              </h3>
+              <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pb-4 mb-4 border-b border-slate-100">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-skybrand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  15 Aug, 2026
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-skybrand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  Nice Opera House
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-navy block">Tickets Info</span>
+                <span class="text-xs text-slate-500">€25 • Family Seating</span>
+              </div>
+              <button onclick="openTicketModal('Opera Night with the Stars of Tomorrow', '15 Aug, 2026', 'Nice Opera House', '€25')" class="bg-white hover:bg-skybrand text-navy hover:text-white border border-slate-300 hover:border-skybrand text-xs font-bold px-5 py-2.5 rounded-full transition-colors cursor-pointer">
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="reveal-up group bg-white rounded-b-2xl arch-card-top border border-slate-200 shadow-soft-card hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col" style="transition-delay: 80ms;">
+          <div class="h-64 sm:h-72 arch-card-top overflow-hidden relative">
+            <img
+              src="https://images.pexels.com/photos/7520935/pexels-photo-7520935.jpeg?auto=compress&cs=tinysrgb&w=800"
+              onerror="this.onerror=null; this.src='https://images.pexels.com/photos/8198061/pexels-photo-8198061.jpeg?auto=compress&cs=tinysrgb&w=800';"
+              alt="Vocal Harmonies - Behind the Scenes"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-navy group-hover:text-skybrand transition-colors mb-3">
+                Vocal Harmonies - Behind the Scenes
+              </h3>
+              <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pb-4 mb-4 border-b border-slate-100">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-skybrand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  22 Sep, 2026
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-skybrand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  Acropolis Hall
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-navy block">Tickets Info</span>
+                <span class="text-xs text-slate-500">€18 • Open Rehearsal</span>
+              </div>
+              <button onclick="openTicketModal('Vocal Harmonies - Behind the Scenes', '22 Sep, 2026', 'Acropolis Hall', '€18')" class="bg-white hover:bg-skybrand text-navy hover:text-white border border-slate-300 hover:border-skybrand text-xs font-bold px-5 py-2.5 rounded-full transition-colors cursor-pointer">
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="reveal-up group bg-white rounded-b-2xl arch-card-top border border-slate-200 shadow-soft-card hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col" style="transition-delay: 160ms;">
+          <div class="h-64 sm:h-72 arch-card-top overflow-hidden relative">
+            <img
+              src="https://images.pexels.com/photos/7097470/pexels-photo-7097470.jpeg?auto=compress&cs=tinysrgb&w=800"
+              onerror="this.onerror=null; this.src='https://images.pexels.com/photos/8471835/pexels-photo-8471835.jpeg?auto=compress&cs=tinysrgb&w=800';"
+              alt="Autumn Gala: A Legacy of Voices"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-navy group-hover:text-skybrand transition-colors mb-3">
+                Autumn Gala: A Legacy of Voices
+              </h3>
+              <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pb-4 mb-4 border-b border-slate-100">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-skybrand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  10 Nov, 2026
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-skybrand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  Grand Auditorium
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-navy block">Tickets Info</span>
+                <span class="text-xs text-slate-500">€35 • Gala Orchestra</span>
+              </div>
+              <button onclick="openTicketModal('Autumn Gala: A Legacy of Voices', '10 Nov, 2026', 'Grand Auditorium', '€35')" class="bg-white hover:bg-skybrand text-navy hover:text-white border border-slate-300 hover:border-skybrand text-xs font-bold px-5 py-2.5 rounded-full transition-colors cursor-pointer">
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FULL-WIDTH JOIN THE JOURNEY CTA BANNER ==================== -->
+  <section class="relative w-full py-20 sm:py-28 flex items-center justify-center overflow-hidden bg-navy">
+    <img
+      src="https://images.pexels.com/photos/7097470/pexels-photo-7097470.jpeg?auto=compress&cs=tinysrgb&w=1800"
+      onerror="this.onerror=null; this.src='https://images.pexels.com/photos/8471835/pexels-photo-8471835.jpeg?auto=compress&cs=tinysrgb&w=1800';"
+      alt="Children singing joyfully together"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <!-- Deep Navy-Teal Overlay -->
+    <div class="absolute inset-0 bg-[#06283D]/85"></div>
+
+    <div class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-8 text-center reveal-up">
+      <span class="font-script text-3xl sm:text-4xl font-bold text-skybrand block mb-1">
+        Join the Journey
+      </span>
+      <h2 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-white leading-tight mb-8">
+        Let Your Voice Be Heard
+      </h2>
+      <button onclick="openAuditionModal()" class="bg-skybrand hover:bg-skybrand-bright text-white text-xs sm:text-sm font-bold px-8 py-3.5 rounded-full shadow-sky-glow transition-all hover:-translate-y-0.5 cursor-pointer">
+        Join Now
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 9. OUR CLIENT REVIEWS WITH SHEET MUSIC WATERMARK ==================== -->
+  <section id="reviews" class="w-full sheet-music-light py-16 sm:py-24 border-b border-slate-100">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Heading -->
+      <div class="text-center max-w-xl mx-auto mb-16 reveal-up">
+        <span class="font-script text-2xl sm:text-3xl font-bold text-skybrand block mb-1">
+          Our Client
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-navy">
+          Our Client Reviews
+        </h2>
+      </div>
+
+      <!-- 4-Column White Review Cards with Overlapping Top Avatars -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-6">
+        
+        <!-- Review 1 -->
+        <div class="reveal-up relative bg-white rounded-2xl border border-slate-100 shadow-soft-card pt-12 pb-7 px-6 text-center hover:-translate-y-1.5 transition-transform">
+          <img
+            src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=250"
+            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/7095506/pexels-photo-7095506.jpeg?auto=compress&cs=tinysrgb&w=250';"
+            alt="Claire Laurent"
+            class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-md absolute -top-8 left-1/2 -translate-x-1/2"
+          />
+          <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-5">
+            "Joining the Nice Opera Children's Choir transformed our daughter's confidence. Watching her sing at the Nice Opera House was an unforgettable family milestone."
+          </p>
+          <div class="text-amber-400 text-xs tracking-widest mb-2">★★★★★</div>
+          <h4 class="font-serif text-base font-bold text-navy">Claire Laurent</h4>
+          <span class="text-[11px] font-medium text-slate-400">Choir Parent</span>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="reveal-up relative bg-white rounded-2xl border border-slate-100 shadow-soft-card pt-12 pb-7 px-6 text-center hover:-translate-y-1.5 transition-transform" style="transition-delay: 60ms;">
+          <img
+            src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=250"
+            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/8198061/pexels-photo-8198061.jpeg?auto=compress&cs=tinysrgb&w=250';"
+            alt="Marc Dupont"
+            class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-md absolute -top-8 left-1/2 -translate-x-1/2"
+          />
+          <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-5">
+            "The musical discipline and warmth of the directors are truly world-class. Our son looks forward to every single rehearsal and has made wonderful friends."
+          </p>
+          <div class="text-amber-400 text-xs tracking-widest mb-2">★★★★★</div>
+          <h4 class="font-serif text-base font-bold text-navy">Marc Dupont</h4>
+          <span class="text-[11px] font-medium text-slate-400">Choir Parent</span>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="reveal-up relative bg-white rounded-2xl border border-slate-100 shadow-soft-card pt-12 pb-7 px-6 text-center hover:-translate-y-1.5 transition-transform" style="transition-delay: 120ms;">
+          <img
+            src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=250"
+            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/7095506/pexels-photo-7095506.jpeg?auto=compress&cs=tinysrgb&w=250';"
+            alt="Sophie Moreau"
+            class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-md absolute -top-8 left-1/2 -translate-x-1/2"
+          />
+          <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-5">
+            "Pure angelic harmonies! Their Autumn Gala performance brought tears to the entire audience. Nice is lucky to have such an inspiring youth ensemble."
+          </p>
+          <div class="text-amber-400 text-xs tracking-widest mb-2">★★★★★</div>
+          <h4 class="font-serif text-base font-bold text-navy">Sophie Moreau</h4>
+          <span class="text-[11px] font-medium text-slate-400">Opera Patron</span>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="reveal-up relative bg-white rounded-2xl border border-slate-100 shadow-soft-card pt-12 pb-7 px-6 text-center hover:-translate-y-1.5 transition-transform" style="transition-delay: 180ms;">
+          <img
+            src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=250"
+            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/8471835/pexels-photo-8471835.jpeg?auto=compress&cs=tinysrgb&w=250';"
+            alt="Jean-Luc Bernard"
+            class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-md absolute -top-8 left-1/2 -translate-x-1/2"
+          />
+          <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-5">
+            "Exceptional vocal coaching tailored to every age group. Both of my children learned sight-reading and stage etiquette while loving every moment."
+          </p>
+          <div class="text-amber-400 text-xs tracking-widest mb-2">★★★★★</div>
+          <h4 class="font-serif text-base font-bold text-navy">Jean-Luc Bernard</h4>
+          <span class="text-[11px] font-medium text-slate-400">Choir Parent</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. FULL-WIDTH SPLIT CONTACT SECTION (#06283D) ==================== -->
+  <section id="contact" class="w-full bg-navy text-white">
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+      
+      <!-- Left 50% Full-Bleed Vocalist Photo (6 cols) -->
+      <div class="lg:col-span-6 relative min-h-[340px] sm:min-h-[450px] lg:min-h-[540px] overflow-hidden">
+        <img
+          src="https://images.pexels.com/photos/7095506/pexels-photo-7095506.jpeg?auto=compress&cs=tinysrgb&w=1200"
+          onerror="this.onerror=null; this.src='https://images.pexels.com/photos/7520935/pexels-photo-7520935.jpeg?auto=compress&cs=tinysrgb&w=1200';"
+          alt="Vocalist singing into microphone under warm stage lighting"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-navy/50 hidden lg:block"></div>
+      </div>
+
+      <!-- Right 50% Deep Navy Contact Form Panel (6 cols) -->
+      <div class="lg:col-span-6 bg-navy sheet-music-dark px-6 sm:px-12 lg:px-16 py-14 lg:py-20 flex items-center">
+        <div class="w-full max-w-xl reveal-right">
+          <span class="font-script text-2xl sm:text-3xl font-bold text-skybrand block mb-1">
+            Get in Touch
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-7">
+            With The Choir Team
+          </h2>
+
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" required placeholder="Your First Name" class="w-full bg-white text-slate-800 placeholder-slate-400 text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-skybrand" />
+              <input type="text" required placeholder="Last Name" class="w-full bg-white text-slate-800 placeholder-slate-400 text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-skybrand" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="tel" required placeholder="Phone Number" class="w-full bg-white text-slate-800 placeholder-slate-400 text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-skybrand" />
+              <input type="email" required placeholder="Email" class="w-full bg-white text-slate-800 placeholder-slate-400 text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-skybrand" />
+            </div>
+
+            <textarea rows="4" required placeholder="Message" class="w-full bg-white text-slate-800 placeholder-slate-400 text-xs sm:text-sm rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-skybrand resize-none"></textarea>
+
+            <button type="submit" class="bg-skybrand hover:bg-skybrand-bright text-white text-xs sm:text-sm font-bold px-10 py-3 rounded-full shadow-sky-glow transition-all cursor-pointer">
+              Send
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 11. FULL-WIDTH DEEP NAVY FOOTER (#052033) WITH SHEET MUSIC PATTERN ==================== -->
+  <footer class="w-full bg-navy-dark sheet-music-dark text-white border-t border-white/10 pt-16 pb-8">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Col 1: White Treble-Clef Logo + Blurb (4 cols) -->
+        <div class="lg:col-span-4">
+          <a href="#home" class="inline-flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
+              <svg class="w-6 h-6 text-skybrand" viewBox="0 0 32 32" fill="none">
+                <path d="M17.5 4.5C15.5 4.5 14 6.5 14 9C14 13.5 20.5 16 20.5 21.5C20.5 24.5 18 27 15 27C12.5 27 11 25.3 11 23.5C11 21.8 12.2 20.6 13.7 20.6C15.1 20.6 16.2 21.7 16.2 23" stroke="#27AAE1" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M17.2 4.5V27.5C17.2 29.2 15.8 30 14.3 30" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="flex flex-col leading-none">
+              <span class="font-serif text-lg font-bold tracking-wide text-white uppercase">NICE OPERA</span>
+              <span class="text-[10px] font-bold tracking-[0.24em] text-skybrand uppercase mt-0.5">CHILDREN'S CHOIR</span>
+            </div>
+          </a>
+
+          <p class="text-xs text-gray-300 leading-relaxed max-w-xs">
+            Inspiring young voices across the French Riviera through world-class classical vocal training, choral harmony, and unforgettable operatic stage performances.
+          </p>
+        </div>
+
+        <!-- Col 2: QUICK LINKS (2 cols) -->
+        <div class="lg:col-span-2">
+          <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-white mb-4">QUICK LINKS</h4>
+          <ul class="space-y-2.5 text-xs text-gray-300">
+            <li><a href="#home" class="hover:text-skybrand transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-skybrand transition-colors">About</a></li>
+            <li><a href="#performances" class="hover:text-skybrand transition-colors">Event</a></li>
+            <li><a href="#performances" class="hover:text-skybrand transition-colors">Performances</a></li>
+            <li><a href="#directors" class="hover:text-skybrand transition-colors">Gallery</a></li>
+            <li><a href="#contact" class="hover:text-skybrand transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: OUR SERVICES (3 cols) -->
+        <div class="lg:col-span-3">
+          <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-white mb-4">OUR SERVICES</h4>
+          <ul class="space-y-2.5 text-xs text-gray-300">
+            <li><a href="#about" class="hover:text-skybrand transition-colors">Choral Training</a></li>
+            <li><a href="#directors" class="hover:text-skybrand transition-colors">Vocal Coaching</a></li>
+            <li><a href="#performances" class="hover:text-skybrand transition-colors">Stage Concerts</a></li>
+            <li><button onclick="openAuditionModal()" class="hover:text-skybrand transition-colors cursor-pointer">Youth Auditions</button></li>
+            <li><a href="#performances" class="hover:text-skybrand transition-colors">Summer Camp</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: NEWSLETTER (3 cols) -->
+        <div class="lg:col-span-3">
+          <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-white mb-4">NEWSLETTER</h4>
+          <p class="text-xs text-gray-300 leading-relaxed mb-4">
+            Subscribe to receive concert announcements, audition dates, and seasonal gala invitations.
+          </p>
+          <form id="newsletter-form" class="flex items-center bg-white/10 border border-white/15 rounded-full p-1">
+            <input type="email" required placeholder="Email Address" class="w-full bg-transparent text-xs text-white placeholder-gray-300 px-3.5 py-2 focus:outline-none" />
+            <button type="submit" class="bg-skybrand hover:bg-skybrand-bright text-white text-xs font-bold px-4 py-2 rounded-full shrink-0 transition-colors cursor-pointer">
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright & Social Icons -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <p>© 2026 Nice Opera Children's Choir. All Rights Reserved.</p>
+
+        <div class="flex items-center gap-2.5">
+          <a href="#contact" aria-label="Facebook" class="w-8 h-8 rounded-full bg-skybrand hover:bg-skybrand-bright text-white flex items-center justify-center transition-colors font-bold">f</a>
+          <a href="#contact" aria-label="Twitter" class="w-8 h-8 rounded-full bg-skybrand hover:bg-skybrand-bright text-white flex items-center justify-center transition-colors font-bold">𝕏</a>
+          <a href="#contact" aria-label="Instagram" class="w-8 h-8 rounded-full bg-skybrand hover:bg-skybrand-bright text-white flex items-center justify-center transition-colors font-bold">in</a>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top" class="ml-2 w-8 h-8 rounded-lg bg-white/15 hover:bg-skybrand text-white flex items-center justify-center transition-colors cursor-pointer font-bold">
+            ↑
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== 12. INTERACTIVE TICKET RESERVATION MODAL ==================== -->
+  <div id="ticket-modal" class="fixed inset-0 z-50 hidden bg-navy-dark/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeTicketModal()" aria-label="Close Ticket Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-skybrand hover:text-white text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+      <span class="font-script text-2xl font-bold text-skybrand block">Concert Tickets</span>
+      <h3 id="ticket-event-title" class="font-serif text-2xl font-bold text-navy mb-2">Opera Night</h3>
+      <p id="ticket-event-meta" class="text-xs text-slate-500 mb-5 pb-4 border-b border-slate-100">15 Aug, 2026 • Nice Opera House</p>
+
+      <form id="ticket-booking-form" class="space-y-3.5">
+        <input type="text" required placeholder="Full Name" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-skybrand" />
+        <input type="email" required placeholder="Email for E-Tickets" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-skybrand" />
+        <div class="grid grid-cols-2 gap-3">
+          <select class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-skybrand">
+            <option>1 Ticket</option>
+            <option selected>2 Tickets</option>
+            <option>3 Tickets</option>
+            <option>4 Family Pack</option>
+          </select>
+          <select class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-skybrand">
+            <option>Orchestra Stalls</option>
+            <option>Grand Dress Circle</option>
+            <option>Balcony Tier</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-skybrand hover:bg-skybrand-bright text-white font-bold text-sm py-3 rounded-full shadow-sky-glow transition-colors cursor-pointer">
+          Confirm Reservation
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 13. INTERACTIVE AUDITION / JOIN THE CHOIR MODAL ==================== -->
+  <div id="audition-modal" class="fixed inset-0 z-50 hidden bg-navy-dark/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeAuditionModal()" aria-label="Close Audition Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-skybrand hover:text-white text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+      <span class="font-script text-2xl font-bold text-skybrand block">2026–2027 Season</span>
+      <h3 class="font-serif text-2xl font-bold text-navy mb-2">Join the Children's Choir</h3>
+      <p class="text-xs text-slate-500 mb-5 pb-4 border-b border-slate-100">Open to young singers ages 7–16. No prior opera experience required.</p>
+
+      <form id="audition-form" class="space-y-3.5">
+        <input type="text" required placeholder="Young Singer's Full Name" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-skybrand" />
+        <div class="grid grid-cols-2 gap-3">
+          <input type="number" min="6" max="17" required placeholder="Age (7–16)" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-skybrand" />
+          <select class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-skybrand">
+            <option>Soprano</option>
+            <option>Mezzo-Soprano</option>
+            <option>Alto</option>
+            <option>Unsure / Beginner</option>
+          </select>
+        </div>
+        <input type="text" required placeholder="Parent / Guardian Name" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-skybrand" />
+        <input type="email" required placeholder="Parent Email Address" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-skybrand" />
+        <button type="submit" class="w-full bg-skybrand hover:bg-skybrand-bright text-white font-bold text-sm py-3 rounded-full shadow-sky-glow transition-colors cursor-pointer">
+          Request Audition Slot
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden bg-navy text-white border border-skybrand px-5 py-3.5 rounded-xl shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-skybrand animate-ping"></span>
+    <span id="toast-msg">Thank you! Your message has been sent.</span>
+  </div>
+
+  <!-- ==================== VANILLA JAVASCRIPT ==================== -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const openIcon = document.getElementById('menu-open-icon');
+    const closeIcon = document.getElementById('menu-close-icon');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // IntersectionObserver Scroll-Reveal Animations
+    const revealEls = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-msg').textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => banner.classList.add('hidden'), 3600);
+    }
+
+    // Ticket Modal Controls
+    function openTicketModal(title, date, venue, price) {
+      document.getElementById('ticket-event-title').textContent = title;
+      document.getElementById('ticket-event-meta').textContent = `${date} • ${venue} (${price} per ticket)`;
+      document.getElementById('ticket-modal').classList.remove('hidden');
+    }
+    function closeTicketModal() {
+      document.getElementById('ticket-modal').classList.add('hidden');
+    }
+
+    // Audition Modal Controls
+    function openAuditionModal() {
+      document.getElementById('audition-modal').classList.remove('hidden');
+    }
+    function closeAuditionModal() {
+      document.getElementById('audition-modal').classList.add('hidden');
+    }
+
+    // Form Submission Handlers
+    document.getElementById('ticket-booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      closeTicketModal();
+      showToast('Ticket reservation confirmed! E-tickets have been sent to your email.');
+    });
+
+    document.getElementById('audition-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      closeAuditionModal();
+      showToast('Audition request received! Our Choir Team will contact you with your welcome packet.');
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Thank you! Your message has been sent to the Nice Opera Choir Team.');
+    });
+
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Subscribed! Welcome to the Nice Opera Children\'s Choir newsletter.');
+    });
+  </script>
+</body>
+</html>
